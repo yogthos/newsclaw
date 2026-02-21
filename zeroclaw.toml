@@ -1,0 +1,33 @@
+[provider]
+default_provider = "custom:https://api.deepseek.com"
+model = "deepseek-chat"
+temperature = 0.3
+
+[memory]
+backend = "sqlite"
+auto_save = true
+embedding_provider = "none"
+vector_weight = 0.0
+keyword_weight = 1.0
+
+[channel.telegram]
+enabled = true
+token_env = "NEWSCLAW_TELEGRAM_BOT_TOKEN"
+allowed_users = ["*"]
+
+[heartbeat]
+enabled = true
+interval_minutes = 240
+
+[runtime]
+kind = "native"
+
+[security]
+workspace_only = true
+command_allowlist = [
+    "news_search",
+    "news_scrape",
+    "memory_store",
+    "memory_recall",
+    "file_write",
+]
